@@ -64,16 +64,19 @@ public class PacienteRepository {
     // ---------------------------
     // Métodos públicos de acceso
     // ---------------------------
+    //Obtiene pacienctes ya guardados 
     public List<Paciente> getPacientes() {
         return new ArrayList<>(pacientes);
     }
 
+    //Añade pacientes 
     public void addPaciente(Paciente p) {
         pacientes.add(p);
         save();
     }
 
-    public void removePaciente(String dni) {
+    //Elimina pacientes
+    public void removePaciente(String dni) { 
         pacientes.removeIf(p -> p.getDni().equals(dni));
         save();
     }
